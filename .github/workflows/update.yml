@@ -2,9 +2,9 @@ name: update-installment-image
 
 on:
   schedule:
-    # 매월 1~7일 09:00 KST (UTC 00:00) 실행.
-    # scrape.py 가 첫 영업일인지 체크 후 skip or run.
-    - cron: "0 0 1-7 * *"
+    # 06:00 KST = 전날 21:00 UTC. KST 1~7일을 덮도록 UTC 28~31일, 1~6일에 실행.
+    # scrape.py 가 KST 기준 첫 영업일인지 체크 후 skip or run.
+    - cron: "0 21 1-6,28-31 * *"
   workflow_dispatch:
     inputs:
       force:
